@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema de Gestión de Tareas Ambar Hidalgo (CRUD)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <h2>Registrar / Editar tarea</h2>
+
+      <form id="formTarea">
+        <input type="hidden" id="tareaId">
+
+        <label>Fecha de entrega
+        <input type="date" id="fecha" required>
+        </label>
+
+        <label>Materia
+        <input type="text" id="materia" placeholder="Ej: Matemáticas" required>
+        </label>
+
+        <label>Prioridad
+        <select id="prioridad" required>
+        <option value="Baja">Baja</option>
+        <option value="Media">Media</option>
+        <option value="Alta">Alta</option>
+        </select>
+        </label>
+
+        <label>Título
+        <input type="text" id="titulo" placeholder="Nombre breve" required>
+        </label>
+
+        <label>Descripción
+        <textarea id="descripcion" placeholder="Detalles de la tarea..." required></textarea>
+        </label>
+
+        <label>Estado
+        <select id="estado">
+        <option>Pendiente</option>
+        <option>Entregada</option>
+        <option>Retrasada</option>
+        </select>
+        </label>
+
+        <div class="controls">
+        <button class="btn btn-primary" type="submit" id="guardarBtn">Guardar tarea</button>
+        <button class="btn btn-ghost" type="button" id="btnLimpiar">Limpiar</button>
+        </div>
+      </form>
+
+      <hr>
+
+      <h3>Filtros rápidos</h3>
+      <div class="filtros">
+        <select id="fMateria"><option value="">Todas las materias</option></select>
+        <select id="fPrioridad">
+        <option value="">Todas las prioridades</option>
+        <option>Baja</option><option>Media</option><option>Alta</option>
+        </select>
+        <select id="fEstado">
+        <option value="">Todos los estados</option>
+        <option>Pendiente</option><option>Entregada</option><option>Retrasada</option>
+        </select>
+      </div>
+    </aside>
+
+    <main>
+      <div class="panel">
+        <div class="topbar">
+        <input type="search" id="search" placeholder="Buscar por título o descripción...">
+        <select id="sort">
+        <option value="fecha-asc">Fecha ↑</option>
+        <option value="fecha-desc">Fecha ↓</option>
+        <option value="prio-asc">Prioridad ↑</option>
+        <option value="prio-desc">Prioridad ↓</option>
+        </select>
+        <button class="btn btn-ghost" id="btnNuevo">Nueva tarea</button>
+        </div>
+
+        <div class="summary">
+          <span id="countTotal">Total: 0</span>
+          <span id="countPendiente">Pendientes: 0</span>
+          <span id="countEntregada">Entregadas: 0</span>
+          <span id="countRetrasada">Retrasadas: 0</span>
+        </div>
+
+        <div id="gridWrap">
+        <div class="grid" id="grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <div class="modal-mask" id="modalMask" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+    <h3 id="modalTitle">Detalle tarea</h3>
+    <button id="closeModal" class="btn">✖</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalMain"></div>
+        <aside class="modal-side">
+        <h4>Acciones</h4>
+        <p class="small muted">Edición rápida</p>
+        <div style="display:flex; gap:8px; margin-top:8px">
+        <button id="modalEditar" class="btn btn-primary">Editar</button>
+        <button id="modalEliminar" class="btn btn-danger">Eliminar</button>
+        <button id="modalToggle" class="btn btn-ghost">Marcar</button>
+        </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
